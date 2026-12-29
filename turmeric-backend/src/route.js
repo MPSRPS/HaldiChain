@@ -61,6 +61,7 @@ const IndexedPacket = require('./models/IndexedPacket');
 const SyncCursor = require('./models/SyncCursor');
 const { getCursorId } = require('./services/indexer');
 const { getProvider, getContractAsync, getVerifiedChainId } = require('./config/blockchain');
+const { fetchLogsChunked } = require('./utils/rpc');
 
 /**
  * Return active indexed scope ONLY if SyncCursor exists and is healthy (not RESET_REQUIRED).
@@ -81,19 +82,20 @@ async function getHealthyIndexScope() {
   }
 }
 
-// ---------------- On-chain packet queries (replaced by indexer in Phase 2D) ----------------
+// ---------------- On-chain packet queries (chunked for strict RPC free tiers) ----------------
 async function getPacketsForBatchFromChain(batchId) {
   const contract = await getContractAsync();
   const provider = getProvider();
+  const chainId = String(await getVerifiedChainId());
   const address = contract.target || contract.address;
   const iface = contract.interface;
 
   const topicRegistered = iface.getEvent('PacketRegisteredPlain').topicHash;
-  const regLogs = await provider.getLogs({
+  const regLogs = await fetchLogsChunked(provider, {
     address,
     topics: [topicRegistered],
-    fromBlock: 0,
-    toBlock: 'latest',
+    chainId,
+    label: 'getPackets:PacketRegisteredPlain',
   });
 
   const packets = new Map();
@@ -112,11 +114,11 @@ async function getPacketsForBatchFromChain(batchId) {
   if (packets.size === 0) return [];
 
   const topicStageUpdatedPlain = iface.getEvent('PacketStageUpdatedPlain').topicHash;
-  const stageLogs = await provider.getLogs({
+  const stageLogs = await fetchLogsChunked(provider, {
     address,
     topics: [topicStageUpdatedPlain],
-    fromBlock: 0,
-    toBlock: 'latest',
+    chainId,
+    label: 'getPackets:PacketStageUpdatedPlain',
   });
   for (const log of stageLogs) {
     try {
@@ -137,6 +139,21 @@ async function getPacketsForBatchFromChain(batchId) {
 }
 
 async function getPacketIdsByBatchAndStageFromChain(batchId, stage) {
+  // Fast path: read candidate packet IDs from healthy MongoDB index (zero eth_getLogs RPC calls).
+  // Callers performing writes still verify authoritative live stage on-chain via validatePacketForStage().
+  const scope = await getHealthyIndexScope();
+  if (scope) {
+    const docs = await IndexedPacket.find({
+      chainId: scope.chainId,
+      contractAddress: scope.contractAddress,
+      batchId,
+      currentStage: stage,
+    }).lean();
+    if (docs.length > 0) {
+      return docs.map((d) => String(d.packetId)).sort();
+    }
+  }
+
   const all = await getPacketsForBatchFromChain(batchId);
   return all
     .filter((p) => p.current_stage === stage)

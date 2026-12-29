@@ -1,0 +1,11 @@
+{
+  "contractName": "TurmericSupplyChain",
+  "network": "sepolia",
+  "chainId": "11155111",
+  "address": "0x55CA12F2eBA5AdefD22Ad8da5D9e5EC04A6a986A",
+  "deployer": "0xD4d22c558B8656320651DE7Ee0CFe2Cf7e81201b",
+  "txHash": "0xd675bc1f05f8441903a6d4de72309bdb23768041d19272f36dedd11f070c7041",
+  "blockNumber": 12437209,
+  "deployedAt": "2026-12-29T14:47:00.523Z",
+  "rolesGrantedToDeployer": true
+}

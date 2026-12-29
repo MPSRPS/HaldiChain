@@ -6,7 +6,7 @@ const BatchStock = require('../models/BatchStock');
 const { getContractAsync, getProvider, getVerifiedChainId } = require('../config/blockchain');
 const { syncOnce, getCursorId } = require('./indexer');
 const { recordAuditSafe } = require('./auditService');
-const { retryRead } = require('../utils/rpc');
+const { retryRead, fetchLogsChunked } = require('../utils/rpc');
 
 /**
  * Read-only reconciliation comparing MongoDB projections against live authoritative on-chain state.
@@ -45,12 +45,27 @@ async function runReconciliation() {
     }
   }
 
-  // Gather authoritative batch IDs from on-chain HarvestRecorded logs
-  const filter = contract.filters.HarvestRecorded();
-  const harvestLogs = await retryRead(() => contract.queryFilter(filter, 0, 'latest'), {
+  // Gather authoritative batch IDs from on-chain HarvestRecorded logs (chunked for RPC free tiers)
+  const harvestTopic = contract.interface.getEvent('HarvestRecorded').topicHash;
+  const rawHarvestLogs = await fetchLogsChunked(provider, {
+    address: contractAddress,
+    topics: [harvestTopic],
+    chainId,
     label: 'reconcile:HarvestRecorded',
   });
-  const onChainBatchIds = Array.from(new Set(harvestLogs.map((ev) => String(ev.args.batch_id))));
+  const onChainBatchIds = Array.from(
+    new Set(
+      rawHarvestLogs
+        .map((log) => {
+          try {
+            return String(contract.interface.parseLog({ topics: log.topics, data: log.data }).args.batch_id);
+          } catch (_) {
+            return '';
+          }
+        })
+        .filter(Boolean)
+    )
+  );
 
   const indexedHarvests = await IndexedHarvest.find(scope).lean();
   const harvestByBatch = new Map(indexedHarvests.map((h) => [h.batchId, h]));
@@ -127,12 +142,27 @@ async function runReconciliation() {
     }
   }
 
-  // Verify packets against on-chain state
-  const pktRegFilter = contract.filters.PacketRegisteredPlain();
-  const pktLogs = await retryRead(() => contract.queryFilter(pktRegFilter, 0, 'latest'), {
+  // Verify packets against on-chain state (chunked for RPC free tiers)
+  const pktTopic = contract.interface.getEvent('PacketRegisteredPlain').topicHash;
+  const rawPktLogs = await fetchLogsChunked(provider, {
+    address: contractAddress,
+    topics: [pktTopic],
+    chainId,
     label: 'reconcile:PacketRegisteredPlain',
   });
-  const onChainPacketIds = Array.from(new Set(pktLogs.map((ev) => String(ev.args.unique_packet_id))));
+  const onChainPacketIds = Array.from(
+    new Set(
+      rawPktLogs
+        .map((log) => {
+          try {
+            return String(contract.interface.parseLog({ topics: log.topics, data: log.data }).args.unique_packet_id);
+          } catch (_) {
+            return '';
+          }
+        })
+        .filter(Boolean)
+    )
+  );
 
   const indexedPackets = await IndexedPacket.find(scope).lean();
   const pktById = new Map(indexedPackets.map((p) => [p.packetId, p]));

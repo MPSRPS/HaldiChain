@@ -1,3 +1,6 @@
+const fs = require('fs');
+const path = require('path');
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -64,9 +67,84 @@ async function retryRead(fn, options = {}) {
   throw lastErr;
 }
 
+function getLogChunkSize() {
+  const n = parseInt(process.env.INDEXER_CHUNK_SIZE || '2000', 10);
+  return Number.isInteger(n) && n > 0 ? n : 2000;
+}
+
+function resolveStartBlock(chainId, contractAddress) {
+  const envBlock = process.env.DEPLOYMENT_BLOCK;
+  if (envBlock !== undefined && envBlock !== '') {
+    const n = parseInt(envBlock, 10);
+    if (Number.isInteger(n) && n >= 0) return n;
+  }
+
+  try {
+    const deployDir = path.resolve(__dirname, '../../deployments');
+    if (fs.existsSync(deployDir)) {
+      for (const file of fs.readdirSync(deployDir)) {
+        if (!file.endsWith('.json')) continue;
+        const manifest = JSON.parse(fs.readFileSync(path.join(deployDir, file), 'utf8'));
+        if (
+          (!chainId || String(manifest.chainId) === String(chainId)) &&
+          String(manifest.address || '').toLowerCase() === String(contractAddress || '').toLowerCase() &&
+          Number.isInteger(Number(manifest.blockNumber)) &&
+          Number(manifest.blockNumber) >= 0
+        ) {
+          return Number(manifest.blockNumber);
+        }
+      }
+    }
+  } catch (_) {}
+
+  return 0;
+}
+
+/**
+ * Fetch eth_getLogs safely in inclusive chunks respecting DEPLOYMENT_BLOCK and INDEXER_CHUNK_SIZE.
+ * Works on strict RPC free tiers (e.g. Alchemy Free Tier's 10-block eth_getLogs cap).
+ */
+async function fetchLogsChunked(provider, { address, topics, fromBlock, toBlock, chunkSize, chainId, label = 'eth_getLogs' }) {
+  const size = chunkSize || getLogChunkSize();
+  const start = fromBlock != null ? Number(fromBlock) : resolveStartBlock(chainId, address);
+  let end;
+  if (toBlock === undefined || toBlock === null || toBlock === 'latest') {
+    end = Number(await retryRead(() => provider.getBlockNumber(), { label: `${label}:getBlockNumber` }));
+  } else {
+    end = Number(toBlock);
+  }
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end) {
+    return [];
+  }
+
+  const allLogs = [];
+  for (let chunkFrom = start; chunkFrom <= end; chunkFrom += size) {
+    const chunkTo = Math.min(end, chunkFrom + size - 1);
+    const fromHex = '0x' + chunkFrom.toString(16);
+    const toHex = '0x' + chunkTo.toString(16);
+    const params = {
+      address,
+      fromBlock: fromHex,
+      toBlock: toHex,
+      ...(topics ? { topics } : {}),
+    };
+    const logs = await retryRead(
+      () => provider.send('eth_getLogs', [params]),
+      { label: `${label}(${chunkFrom}-${chunkTo})` }
+    );
+    if (Array.isArray(logs) && logs.length > 0) {
+      allLogs.push(...logs);
+    }
+  }
+  return allLogs;
+}
+
 module.exports = {
   sleep,
   withTimeout,
   isTransientRpcError,
   retryRead,
+  getLogChunkSize,
+  resolveStartBlock,
+  fetchLogsChunked,
 };

@@ -1,7 +1,7 @@
 const { ethers } = require('ethers');
-const { getContractAsync, getProvider, getSigner } = require('../config/blockchain');
+const { getContractAsync, getProvider, getSigner, getVerifiedChainId } = require('../config/blockchain');
 const { percentToBps } = require('../utils/percent');
-const { retryRead } = require('../utils/rpc');
+const { retryRead, fetchLogsChunked } = require('../utils/rpc');
 const {
   executeContractTx,
   resetNonceState,
@@ -400,43 +400,27 @@ async function getAllFarmersAndBatches() {
   if (code === '0x') return {};
 
   let events = [];
-  try {
-    if (c.filters && typeof c.filters.HarvestRecorded === 'function') {
-      const filter = c.filters.HarvestRecorded();
-      const recorded = await retryRead(() => c.queryFilter(filter, 0, 'latest'), {
-        label: 'queryFilter HarvestRecorded',
+  const iface = new ethers.Interface([
+    'event HarvestRecorded(string farmer_id, string batch_id, uint256 quantity_gm, uint256 available_gm, uint256 timestamp)',
+  ]);
+  const topic = ethers.id('HarvestRecorded(string,string,uint256,uint256,uint256)');
+  const chainId = await getVerifiedChainId().catch(() => null);
+  const logs = await fetchLogsChunked(provider, {
+    address: contractAddress,
+    topics: [topic],
+    chainId: chainId != null ? String(chainId) : null,
+    label: 'getLogs HarvestRecorded',
+  });
+  for (const log of logs) {
+    try {
+      const parsed = iface.parseLog({ topics: log.topics, data: log.data });
+      events.push({
+        args: {
+          farmer_id: String(parsed.args.farmer_id),
+          batch_id: String(parsed.args.batch_id),
+        },
       });
-      for (const ev of recorded) {
-        events.push({
-          args: {
-            farmer_id: String(ev.args?.farmer_id ?? ev.args?.[0] ?? ''),
-            batch_id: String(ev.args?.batch_id ?? ev.args?.[1] ?? ''),
-          },
-        });
-      }
-    } else {
-      throw new Error('HarvestRecorded filter not available');
-    }
-  } catch {
-    const iface = new ethers.Interface([
-      'event HarvestRecorded(string farmer_id, string batch_id, uint256 quantity_gm, uint256 available_gm, uint256 timestamp)',
-    ]);
-    const topic = ethers.id('HarvestRecorded(string,string,uint256,uint256,uint256)');
-    const logs = await retryRead(
-      () => provider.getLogs({ address: contractAddress, topics: [topic], fromBlock: 0, toBlock: 'latest' }),
-      { label: 'getLogs HarvestRecorded' }
-    );
-    for (const log of logs) {
-      try {
-        const parsed = iface.parseLog({ topics: log.topics, data: log.data });
-        events.push({
-          args: {
-            farmer_id: String(parsed.args.farmer_id),
-            batch_id: String(parsed.args.batch_id),
-          },
-        });
-      } catch (_) {}
-    }
+    } catch (_) {}
   }
 
   const farmerMap = {};
