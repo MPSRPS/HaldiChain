@@ -1,5 +1,6 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const router = express.Router();
 const {
   addHarvest,
@@ -68,6 +69,7 @@ const { fetchLogsChunked } = require('./utils/rpc');
  * Returns null so read endpoints fall back cleanly to authoritative on-chain queries.
  */
 async function getHealthyIndexScope() {
+  if (mongoose.connection.readyState !== 1) return null;
   try {
     const contract = await getContractAsync();
     const chainId = String(await getVerifiedChainId());

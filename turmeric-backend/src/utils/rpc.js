@@ -109,7 +109,9 @@ async function fetchLogsChunked(provider, { address, topics, fromBlock, toBlock,
   const start = fromBlock != null ? Number(fromBlock) : resolveStartBlock(chainId, address);
   let end;
   if (toBlock === undefined || toBlock === null || toBlock === 'latest') {
-    end = Number(await retryRead(() => provider.getBlockNumber(), { label: `${label}:getBlockNumber` }));
+    // Use direct uncached eth_blockNumber so fast back-to-back writes never miss newly mined logs
+    const headHex = await retryRead(() => provider.send('eth_blockNumber', []), { label: `${label}:eth_blockNumber` });
+    end = parseInt(headHex, 16);
   } else {
     end = Number(toBlock);
   }

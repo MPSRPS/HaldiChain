@@ -105,8 +105,8 @@ async function main() {
       throw e;
     }
 
-    // Deploy Contract v2 cleanly onto isolated ephemeral Hardhat node
-    provider = new ethers.JsonRpcProvider(TEST_RPC_URL);
+    // Deploy Contract v2 cleanly onto isolated ephemeral Hardhat node (disable ethers v6 250ms RPC cache)
+    provider = new ethers.JsonRpcProvider(TEST_RPC_URL, undefined, { cacheTimeout: -1 });
     const wallet = new ethers.Wallet(HARDHAT_LOCAL_TEST_PK, provider);
     const artifact = require('../../artifacts/contracts/TurmericSupplyChain.sol/TurmericSupplyChain.json');
     const factory = new ethers.ContractFactory(artifact.abi, artifact.bytecode, wallet);
@@ -114,7 +114,7 @@ async function main() {
     await contract.waitForDeployment();
     const contractAddress = await contract.getAddress();
 
-    let nextNonce = await wallet.getNonce('pending');
+    let nextNonce = parseInt(await provider.send('eth_getTransactionCount', [wallet.address, 'pending']), 16);
     for (const r of ['FARMER_ROLE', 'PROCESSOR_ROLE', 'DISTRIBUTOR_ROLE', 'SUPPLIER_ROLE', 'SHOPKEEPER_ROLE']) {
       const tx = await contract.grantRole(await contract[r](), wallet.address, { nonce: nextNonce++ });
       await tx.wait();
