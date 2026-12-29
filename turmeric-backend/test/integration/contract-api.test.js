@@ -114,7 +114,7 @@ async function main() {
     await contract.waitForDeployment();
     const contractAddress = await contract.getAddress();
 
-    let nextNonce = await wallet.getNonce('pending');
+    let nextNonce = Number(await provider.send('eth_getTransactionCount', [wallet.address, 'pending']));
     for (const r of ['FARMER_ROLE', 'PROCESSOR_ROLE', 'DISTRIBUTOR_ROLE', 'SUPPLIER_ROLE', 'SHOPKEEPER_ROLE']) {
       const tx = await contract.grantRole(await contract[r](), wallet.address, { nonce: nextNonce++ });
       await tx.wait();
