@@ -1,0 +1,40 @@
+# Render Blueprint for HaldiChain Backend (Node.js 22)
+# Deploy from repository root via Render Dashboard -> New -> Blueprint.
+# All sensitive values use `sync: false` and MUST be entered privately in the Render dashboard.
+# NEVER put real private keys, MongoDB URIs, or JWT secrets in this file.
+
+services:
+  - type: web
+    name: haldichain-backend
+    runtime: node
+    plan: free
+    rootDir: turmeric-backend
+    buildCommand: npm ci
+    startCommand: node src/index.js
+    healthCheckPath: /api/health/live
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: EXPECTED_CHAIN_ID
+        value: "11155111"
+      - key: SIGNER_PROVIDER
+        value: env
+      - key: INDEXER_CONFIRMATIONS
+        value: "2"
+      - key: LOG_LEVEL
+        value: info
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: RPC_URL
+        sync: false
+      - key: PRIVATE_KEY
+        sync: false
+      - key: CONTRACT_ADDRESS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

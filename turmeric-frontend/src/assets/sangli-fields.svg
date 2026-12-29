@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Editorial illustration of golden-hour turmeric cultivation hills inspired by Maharashtra">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A1B10"/>
+      <stop offset="48%" stop-color="#92400E"/>
+      <stop offset="82%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#23573A"/>
+      <stop offset="100%" stop-color="#173B27"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E4D33"/>
+      <stop offset="100%" stop-color="#0F291A"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E2715"/>
+      <stop offset="100%" stop-color="#2A1B10"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- Golden-hour sun -->
+  <circle cx="710" cy="215" r="120" fill="#FDE68A" opacity="0.22"/>
+  <circle cx="710" cy="215" r="64" fill="#FEF3C7" opacity="0.72"/>
+  <!-- Distant Sahyadri-inspired ridge silhouettes -->
+  <path d="M0 300 Q140 210 290 250 T610 225 T960 270 L960 540 L0 540 Z" fill="#4B2E19" opacity="0.55"/>
+  <path d="M0 330 Q210 245 430 295 T840 260 L960 285 L960 540 L0 540 Z" fill="url(#hill1)"/>
+  <!-- Rolling cultivation rows -->
+  <path d="M0 385 Q240 315 510 365 T960 335 L960 540 L0 540 Z" fill="url(#hill2)"/>
+  <path d="M0 445 Q300 390 610 435 T960 405 L960 540 L0 540 Z" fill="url(#earth)"/>
+  <!-- Furrowed agricultural lines catching sunset light -->
+  <g stroke="#D97706" stroke-width="2" fill="none" opacity="0.35">
+    <path d="M0 405 Q250 342 520 388 T960 358"/>
+    <path d="M0 426 Q265 365 535 410 T960 380"/>
+    <path d="M0 468 Q300 416 610 458 T960 432"/>
+    <path d="M0 498 Q315 448 630 488 T960 462"/>
+  </g>
+  <!-- Stylized leafy turmeric plant rows in foreground -->
+  <g fill="#2F6E49" opacity="0.88">
+    <path d="M120 485 C100 430 130 390 155 370 C162 415 150 455 128 485 Z"/>
+    <path d="M135 488 C165 440 198 415 220 408 C205 446 175 474 142 488 Z"/>
+    <path d="M290 475 C272 420 302 382 326 365 C334 408 320 448 298 475 Z"/>
+    <path d="M470 495 C450 440 480 400 505 382 C512 425 498 465 476 495 Z"/>
+    <path d="M675 480 C656 426 686 388 712 370 C718 414 705 452 682 480 Z"/>
+    <path d="M820 465 C800 414 828 378 852 360 C860 402 848 440 826 465 Z"/>
+  </g>
+</svg>

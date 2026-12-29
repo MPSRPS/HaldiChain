@@ -1,0 +1,39 @@
+# HaldiChain — Local HTTPS Reverse Proxy (Caddy)
+# Enables same-origin HTTPS for mobile GPS testing (no Mixed Content or CORS issues).
+#
+# Usage (after installing Caddy and trusting its local root CA):
+#   caddy trust
+#   caddy run --config Caddyfile
+#
+# Frontend build/dev should set REACT_APP_SAME_ORIGIN=true (or REACT_APP_API_URL="")
+# so API requests resolve relative to this HTTPS origin (/api/...).
+#
+# For production, replace this local block with your managed TLS platform or real domain.
+
+{
+	local_certs
+}
+
+https://localhost {
+	tls internal
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), camera=()"
+		-Server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle /health* {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3001
+	}
+}

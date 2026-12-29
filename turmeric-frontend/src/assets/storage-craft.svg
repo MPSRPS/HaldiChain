@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Editorial illustration of earthen storage vessels and cured turmeric roots">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF5EA"/>
+      <stop offset="100%" stop-color="#EADBC2"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="55%" stop-color="#7C3410"/>
+      <stop offset="100%" stop-color="#3E1D0C"/>
+    </linearGradient>
+    <linearGradient id="pot2" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="55%" stop-color="#92400E"/>
+      <stop offset="100%" stop-color="#4A2510"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#wall)"/>
+  <!-- Sunbeam across courtyard wall -->
+  <polygon points="420,0 640,0 640,480 230,480" fill="#FDE68A" opacity="0.22"/>
+  <!-- Floor -->
+  <rect x="0" y="340" width="640" height="140" fill="#2A1B10"/>
+  <rect x="0" y="336" width="640" height="6" fill="#B45309" opacity="0.5"/>
+  <!-- Large earthen Peve-inspired storage vessel -->
+  <ellipse cx="260" cy="365" rx="112" ry="22" fill="#170E07" opacity="0.6"/>
+  <path d="M180 205 Q150 285 182 355 Q260 385 338 355 Q370 285 340 205 Z" fill="url(#pot)"/>
+  <ellipse cx="260" cy="205" rx="80" ry="18" fill="#5C280E"/>
+  <ellipse cx="260" cy="205" rx="64" ry="12" fill="#F59E0B"/>
+  <!-- Cured golden mound peeking inside -->
+  <path d="M204 203 Q260 164 316 203 Q260 218 204 203 Z" fill="#FBBF24"/>
+  <!-- Secondary clay vessel -->
+  <ellipse cx="445" cy="382" rx="76" ry="16" fill="#170E07" opacity="0.55"/>
+  <path d="M392 268 Q370 325 394 374 Q445 394 496 374 Q520 325 498 268 Z" fill="url(#pot2)"/>
+  <ellipse cx="445" cy="268" rx="54" ry="12" fill="#6F300F"/>
+  <ellipse cx="445" cy="268" rx="40" ry="8" fill="#D97706"/>
+  <!-- Decorative woven bands -->
+  <path d="M170 278 Q260 302 350 278" stroke="#FDE68A" stroke-width="2" fill="none" opacity="0.45"/>
+  <path d="M172 290 Q260 314 348 290" stroke="#FDE68A" stroke-width="1.4" fill="none" opacity="0.35"/>
+  <!-- Leaf sprig -->
+  <path d="M98 352 C70 270 98 180 155 128 C166 200 148 290 112 352 Z" fill="#173B27"/>
+  <path d="M108 345 C120 265 136 200 152 140" stroke="#5FA077" stroke-width="1.6" fill="none" opacity="0.6"/>
+</svg>

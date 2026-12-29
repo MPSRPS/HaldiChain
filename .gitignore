@@ -1,0 +1,40 @@
+# Dependencies
+**/node_modules/
+
+# Environment files & secrets (keep *.env.example tracked)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+users
+
+# Build outputs
+**/build/
+**/dist/
+
+# Hardhat / Solidity generated artifacts
+**/artifacts/
+**/cache/
+**/coverage/
+**/coverage.json
+**/typechain/
+**/typechain-types/
+**/ignition/deployments/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local editor state
+.vscode/settings.json
+
+# Local-only archive, extra docs & local Playwright E2E runner (excluded from GitHub upload)
+archive/
+project-documentation/
+e2e/

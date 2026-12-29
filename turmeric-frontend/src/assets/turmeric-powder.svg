@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Editorial illustration of saffron turmeric powder in a brass bowl">
+  <defs>
+    <radialGradient id="stone" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#3E2A1A"/>
+      <stop offset="100%" stop-color="#1E120A"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <linearGradient id="spice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#stone)"/>
+  <circle cx="320" cy="210" r="180" fill="#D97706" opacity="0.14"/>
+  <!-- Shadow -->
+  <ellipse cx="320" cy="340" rx="170" ry="36" fill="#0D0703" opacity="0.7"/>
+  <!-- Brass bowl -->
+  <path d="M170 250 Q180 355 320 365 Q460 355 470 250 Z" fill="url(#brass)"/>
+  <ellipse cx="320" cy="250" rx="150" ry="34" fill="#B45309"/>
+  <!-- Mounded golden turmeric powder -->
+  <path d="M185 248 Q260 155 320 148 Q380 155 455 248 Q320 280 185 248 Z" fill="url(#spice)"/>
+  <ellipse cx="320" cy="248" rx="135" ry="26" fill="#D97706" opacity="0.35"/>
+  <!-- Subtle ridge highlights -->
+  <path d="M245 215 Q318 165 375 208" stroke="#FEF08A" stroke-width="2" fill="none" opacity="0.5"/>
+  <g fill="#FBBF24" opacity="0.65">
+    <circle cx="152" cy="378" r="3"/><circle cx="176" cy="390" r="2.2"/>
+    <circle cx="468" cy="372" r="3.5"/><circle cx="496" cy="388" r="2"/>
+    <circle cx="320" cy="395" r="2.5"/><circle cx="260" cy="386" r="1.8"/>
+  </g>
+</svg>

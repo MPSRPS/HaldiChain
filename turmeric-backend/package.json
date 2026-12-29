@@ -1,0 +1,41 @@
+{
+  "name": "turmeric-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "compile": "npx hardhat compile",
+    "deploy:sepolia": "npx hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "npx hardhat run scripts/verify-sepolia.js --network sepolia",
+    "smoke:live": "node scripts/smoke-test-deployment.js",
+    "seed:demo": "node scripts/seed-demo-sepolia.js",
+    "test:contracts": "npx hardhat test test/contracts/TurmericSupplyChain.test.js --no-compile",
+    "test:backend": "node test/integration/contract-api.test.js && node test/security/auth-and-security.test.js && node test/blockchain/signer-and-tx.test.js && node test/blockchain/idempotency.test.js && node test/blockchain/audit-log.test.js && node test/blockchain/indexer-reconcile.test.js && node test/api/health-lifecycle.test.js && node test/api/stats-activity-packets.test.js",
+    "test:replset": "node test/integration/mongo-replset.test.js",
+    "test": "npm run test:contracts && npm run test:backend && npm run test:replset"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.13.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "hardhat": "^2.26.3",
+    "mongodb-memory-server": "^12.1.0",
+    "nodemon": "^3.1.10"
+  }
+}

@@ -1,0 +1,2030 @@
+{
+  "contractName": "TurmericSupplyChain",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "admin",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AccessControlBadConfirmation",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "neededRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "AccessControlUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batchId",
+          "type": "string"
+        }
+      ],
+      "name": "BatchAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "BatchIdMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batchId",
+          "type": "string"
+        }
+      ],
+      "name": "BatchNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batchId",
+          "type": "string"
+        }
+      ],
+      "name": "BatchProcessingAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batchId",
+          "type": "string"
+        }
+      ],
+      "name": "BatchProcessingRequired",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "name": "EmptyString",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "EnforcedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ExpectedPause",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FarmerMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "requestedGm",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "remainingGm",
+          "type": "uint256"
+        }
+      ],
+      "name": "InsufficientBatchStock",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "field",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "value",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidBasisPoints",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "count",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidCount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidQuantity",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        },
+        {
+          "internalType": "enum TurmericSupplyChain.Stage",
+          "name": "current",
+          "type": "uint8"
+        },
+        {
+          "internalType": "enum TurmericSupplyChain.Stage",
+          "name": "expected",
+          "type": "uint8"
+        }
+      ],
+      "name": "InvalidStageTransition",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        }
+      ],
+      "name": "PacketAlreadyExists",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        }
+      ],
+      "name": "PacketAlreadySold",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        }
+      ],
+      "name": "PacketNotFound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        }
+      ],
+      "name": "ShopkeeperMismatch",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packetId",
+          "type": "string"
+        },
+        {
+          "internalType": "enum TurmericSupplyChain.Stage",
+          "name": "stage",
+          "type": "uint8"
+        }
+      ],
+      "name": "StageAlreadyRecorded",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "moisture_content_bps",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "curcumin_content_bps",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "BatchProcessingRecorded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "farmer_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "quantity_gm",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "available_gm",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "HarvestRecorded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "count",
+          "type": "uint256"
+        }
+      ],
+      "name": "PacketCountUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "string",
+          "name": "unique_packet_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "current_stage",
+          "type": "string"
+        }
+      ],
+      "name": "PacketRegistered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "unique_packet_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "current_stage",
+          "type": "string"
+        }
+      ],
+      "name": "PacketRegisteredPlain",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        },
+        {
+          "indexed": true,
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "shopkeeper_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "PacketSold",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "string",
+          "name": "unique_packet_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "previous_stage",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "new_stage",
+          "type": "string"
+        }
+      ],
+      "name": "PacketStageUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "unique_packet_id",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "previous_stage",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "new_stage",
+          "type": "string"
+        }
+      ],
+      "name": "PacketStageUpdatedPlain",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Paused",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "previousAdminRole",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "newAdminRole",
+          "type": "bytes32"
+        }
+      ],
+      "name": "RoleAdminChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleGranted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        }
+      ],
+      "name": "RoleRevoked",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "Unpaused",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "DEFAULT_ADMIN_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "DISTRIBUTOR_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "FARMER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_BPS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_HANDOFF_BATCH_SIZE",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_PACKETS_PER_TX",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PROCESSING_LOSS_PERCENT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PROCESSOR_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "SHOPKEEPER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "SUPPLIER_ROLE",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "dispatch_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Distributor",
+          "name": "d",
+          "type": "tuple"
+        }
+      ],
+      "name": "addDistributor",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "farmer_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "product_name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "harvest_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "fertilizer",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "organic_status",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity_gm",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Harvest",
+          "name": "h",
+          "type": "tuple"
+        }
+      ],
+      "name": "addHarvest",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "date_received",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Shopkeeper",
+          "name": "sh",
+          "type": "tuple"
+        }
+      ],
+      "name": "addShopkeeper",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "receipt_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Supplier",
+          "name": "s",
+          "type": "tuple"
+        }
+      ],
+      "name": "addSupplier",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "batchAvailableGm",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "batchExists",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "batchPacketCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "batchProcessingExists",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "name": "batchUsedGm",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "farmer_id",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "checkFarmerBatchExists",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "farmer_id",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "count",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "weightPerPacketGm",
+          "type": "uint256"
+        }
+      ],
+      "name": "createPackets",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string[]",
+          "name": "packet_ids",
+          "type": "string[]"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "dispatch_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Distributor",
+          "name": "d",
+          "type": "tuple"
+        }
+      ],
+      "name": "distributorReceiveBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getBatchPacketCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getBatchProcessing",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "processing_gps",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "grinding_facility_name",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "moisture_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curcumin_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "heavy_metals",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "physical_properties",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_unit",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "expiry_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.BatchProcessing",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getBatchStock",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "quantityGm",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "availableGm",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "usedGm",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "remainingGm",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getDistributor",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "dispatch_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Distributor",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getHarvest",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "farmer_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "product_name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "harvest_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "fertilizer",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "organic_status",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity_gm",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Harvest",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getHarvestForBatch",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "farmer_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "product_name",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "harvest_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "fertilizer",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "organic_status",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantity_gm",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Harvest",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getPacket",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "unique_packet_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "current_stage",
+              "type": "string"
+            },
+            {
+              "internalType": "bool",
+              "name": "exists",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Packet",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getPacketStage",
+      "outputs": [
+        {
+          "internalType": "enum TurmericSupplyChain.Stage",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        }
+      ],
+      "name": "getProcessing",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "processing_gps",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "grinding_facility_name",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "moisture_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curcumin_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "heavy_metals",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "physical_properties",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_unit",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "expiry_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Processing",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRoleAdmin",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getSaleInfo",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "sold",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "soldAt",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "shopkeeperId",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getShopkeeper",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "date_received",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Shopkeeper",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "getSupplier",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "receipt_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Supplier",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "grantRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "hasRole",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "isPacketSold",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "shopkeeper_id",
+          "type": "string"
+        }
+      ],
+      "name": "markPacketSold",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "packet_id",
+          "type": "string"
+        }
+      ],
+      "name": "packetIdExists",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "pause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "paused",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "callerConfirmation",
+          "type": "address"
+        }
+      ],
+      "name": "renounceRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "role",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "revokeRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "batch_id",
+          "type": "string"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "batch_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "processing_gps",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "grinding_facility_name",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "moisture_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "curcumin_content_bps",
+              "type": "uint256"
+            },
+            {
+              "internalType": "string",
+              "name": "heavy_metals",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "physical_properties",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packaging_unit",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "expiry_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "sending_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "distributor_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.BatchProcessing",
+          "name": "bp",
+          "type": "tuple"
+        }
+      ],
+      "name": "setBatchProcessing",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string[]",
+          "name": "packet_ids",
+          "type": "string[]"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "date_received",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Shopkeeper",
+          "name": "sh",
+          "type": "tuple"
+        }
+      ],
+      "name": "shopkeeperReceiveBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string[]",
+          "name": "packet_ids",
+          "type": "string[]"
+        },
+        {
+          "components": [
+            {
+              "internalType": "string",
+              "name": "supplier_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "received_box_code",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "gps_coordinates",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "receipt_date",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "shopkeeper_id",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "packet_id",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct TurmericSupplyChain.Supplier",
+          "name": "s",
+          "type": "tuple"
+        }
+      ],
+      "name": "supplierReceiveBatch",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "unpause",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}
